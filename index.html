@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Tribute to My Dad</title>
+    <!-- Importing Elegant Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+    <style>
+        /* --- HIGH-END DESIGN VARIABLES --- */
+        :root {
+            --bg-color: #121519; /* Deep Slate/Navy */
+            --section-bg: #1A1F26; /* Slightly lighter slate */
+            --accent-gold: #D6BC97; /* Elegant Champagne Gold */
+            --text-light: #F5F5F5; /* Soft White */
+            --text-muted: #A0AEC0; /* Muted Gray for paragraphs */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        /* --- GLOBAL RESETS --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: var(--font-heading); font-weight: 400; }
+        
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 30px; }
+
+        /* --- HERO SECTION (Parallax Effect) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            /* Background Image with elegant overlay */
+            background: linear-gradient(to bottom, rgba(18, 21, 25, 0.4), rgba(18, 21, 25, 1)),
+                        url('WhatsApp Image 2026-06-20 at 11.42.09 AM (2).jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Creates the parallax scroll */
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            font-family: var(--font-heading);
+            font-style: italic;
+            color: var(--text-light);
+            max-width: 600px;
+            animation: fadeInUp 2s ease;
+        }
+
+        /* --- ELEGANT QUOTE BANDS --- */
+        .quote-band {
+            background-color: var(--section-bg);
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(214, 188, 151, 0.1);
+            border-bottom: 1px solid rgba(214, 188, 151, 0.1);
+        }
+
+        .quote-band h2 {
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* --- STORY/LAYOUT SECTIONS --- */
+        .story-section {
+            padding: 120px 0;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 120px;
+        }
+
+        .row:nth-child(even) { flex-direction: row-reverse; }
+        .row:last-child { margin-bottom: 0; }
+
+        /* Floating Image Cards */
+        .image-col {
+            flex: 1;
+            position: relative;
+        }
+
+        .image-card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        /* Decorative Gold Border behind images */
+        .image-card::before {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px; right: -20px; bottom: -20px;
+            border: 2px solid var(--accent-gold);
+            border-radius: 16px;
+            z-index: -1;
+            transition: all 0.4s ease;
+        }
+
+        .image-card:hover::before {
+            top: 10px; left: 10px; right: -10px; bottom: -10px;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.7s ease;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .text-col { flex: 1; }
+
+        .text-col h3 {
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        .text-col p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .text-col .highlight-quote {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            border-left: 4px solid var(--accent-gold);
+            padding-left: 20px;
+            margin: 30px 0;
+        }
+
+        /* --- AESTHETIC MASONRY GALLERY --- */
+        .gallery-section {
+            padding: 100px 0;
+            background-color: var(--section-bg);
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .gallery-header h2 { font-size: 3rem; color: var(--accent-gold); }
+
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: filter 0.5s ease, transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+        }
+
+        /* --- FOOTER CLOSING --- */
+        .footer {
+            padding: 100px 20px;
+            text-align: center;
+            background-color: var(--bg-color);
+        }
+
+        .footer h2 {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.4;
+        }
+
+        .heart {
+            color: var(--accent-gold);
+            font-size: 24px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .row, .row:nth-child(even) { flex-direction: column; text-align: center; }
+            .text-col .highlight-quote { border-left: none; border-top: 2px solid var(--accent-gold); padding: 20px 0 0 0; }
+            .image-card::before { display: none; } /* Remove offset border on mobile for cleaner look */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Happy Father's Day</h1>
+        <p class="subtitle">"To the world, you are a father. To me, you are the world."</p>
+    </section>
+
+    <!-- QUOTE BAND 1 -->
+    <section class="quote-band">
+        <div class="container">
+            <h2>"My first home was your heart."</h2>
+        </div>
+    </section>
+
+    <!-- MAIN STORY SECTION -->
+    <section class="story-section">
+        <div class="container">
+            
+            <!-- Row 1: Dad and Son -->
+            <div class="row">
+                <div class="image-col">
+                    <div class="image-card">
+                        <img src="WhatsApp Image 2026-06-20 at 11.42.10 AM (1).jpeg" alt="Dad and Son">
+                    </div>
+                </div>
+                <div class="text-col">
+                    <h3>My Safe Harbor</h3>
+                    <p>Through every up and down, you have stood by us with a quiet, unshakeable strength. You taught us that love isn't just spoken; it is shown through unwavering support.</p>
+                    <div class="highlight-quote">
+                        "In every storm life has thrown my way, you have always been my safe harbor."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Dad and Daughter -->
+            <div class="row">
+                <div class="image-col">
+                    <div class="image-card">
+                        <img src="WhatsApp Image 2026-06-20 at 11.42.10 AM (2).jpeg" alt="Dad and Daughter">
+                    </div>
+                </div>
+                <div class="text-col">
+                    <h3>Looking Up To You</h3>
+                    <p>Everything I strive to be is rooted in the example you set. You showed us the right path simply by walking it yourself.</p>
+                    <div class="highlight-quote">
+                        "No matter how tall I grow, I will always spend my life looking up to you."
+                    </div>
+                    <div class="highlight-quote" style="margin-top: 15px;">
+                        "You didn't just tell me how to live; you lived beautifully, and let me watch you do it."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 3: Hospital Selfie -->
+            <div class="row">
+                <div class="image-col">
+                    <div class="image-card">
+                        <img src="WhatsApp Image 2026-06-20 at 11.42.10 AM.jpeg" alt="Family Moment">
+                    </div>
+                </div>
+                <div class="text-col">
+                    <h3>Endless Gratitude</h3>
+                    <p>We may not see everything you do behind the scenes, but we feel it in the lives we are able to live today. We owe our happiness to your hard work.</p>
+                    <div class="highlight-quote">
+                        "Your sacrifices were the silent seeds that grew into my wildest dreams. Thank you for everything, Dad."
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="gallery-header">
+                <h2>Our Favorite Memories</h2>
+            </div>
+            <div class="masonry-grid">
+                <div class="gallery-item"><img src="WhatsApp Image 2026-06-20 at 11.42.09 AM.jpeg" alt="Family near water"></div>
+                <div class="gallery-item"><img src="WhatsApp Image 2026-06-20 at 11.42.09 AM (1).jpeg" alt="Family outdoors"></div>
+                <div class="gallery-item"><img src="WhatsApp Image 2026-06-20 at 11.42.11 AM.jpeg" alt="Dad checking phone"></div>
+                <div class="gallery-item"><img src="WhatsApp Image 2026-06-20 at 11.42.10 AM (3).jpeg" alt="Family indoors"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CLOSING QUOTE -->
+    <footer class="footer">
+        <div class="container">
+            <h2>"The older I get, the more I realize how lucky I am to have a father whose heart is as big as yours."</h2>
+            <br>
+            <p style="text-transform: uppercase; letter-spacing: 4px; color: var(--text-muted); font-size: 0.9rem;">
+                Happy Father's Day <span class="heart">♥</span> We Love You
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
